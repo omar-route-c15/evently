@@ -1,7 +1,10 @@
 import 'package:evently/app_theme.dart';
 import 'package:evently/models/event_model.dart';
+import 'package:evently/providers/events_provider.dart';
+import 'package:evently/providers/user_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
 
 class EventItem extends StatelessWidget {
   EventModel event;
@@ -10,6 +13,8 @@ class EventItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    UserProvider userProvider = Provider.of<UserProvider>(context);
+    bool isFavorite = userProvider.checkIsFavouriteEvent(event.id);
     Size screenSize = MediaQuery.sizeOf(context);
     TextTheme textTheme = Theme.of(context).textTheme;
 
@@ -76,9 +81,21 @@ class EventItem extends StatelessWidget {
                 ),
                 SizedBox(width: 8),
                 InkWell(
-                  onTap: () {},
+                  onTap: () {
+                    if (isFavorite) {
+                      userProvider.removeEventFromFavorites(event.id);
+                      Provider.of<EventsProvider>(
+                        context,
+                        listen: false,
+                      ).filterFavouriteEvents(
+                        userProvider.currentUser!.favouriteEventsIds,
+                      );
+                    } else {
+                      userProvider.addEventToFavorites(event.id);
+                    }
+                  },
                   child: Icon(
-                    Icons.favorite,
+                    isFavorite ? Icons.favorite : Icons.favorite_outline,
                     size: 24,
                     color: AppTheme.primary,
                   ),
