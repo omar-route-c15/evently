@@ -1,9 +1,12 @@
 import 'package:evently/app_theme.dart';
+import 'package:evently/providers/user_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class ProfileHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    UserProvider userProvider = Provider.of<UserProvider>(context);
     TextTheme textTheme = Theme.of(context).textTheme;
 
     return Container(
@@ -24,10 +27,13 @@ class ProfileHeader extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('User Name', style: textTheme.headlineSmall),
+                Text(
+                  userProvider.currentUser!.name,
+                  style: textTheme.headlineSmall,
+                ),
                 SizedBox(height: 10),
                 Text(
-                  'useremail@gmail.com',
+                  userProvider.currentUser!.email,
                   style: textTheme.titleMedium!.copyWith(color: AppTheme.white),
                 ),
               ],
