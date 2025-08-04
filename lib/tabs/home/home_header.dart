@@ -22,7 +22,7 @@ class _HomeHeaderState extends State<HomeHeader> {
     TextTheme textTheme = Theme.of(context).textTheme;
 
     return Container(
-      padding: EdgeInsets.only(left: 16, bottom: 16),
+      padding: EdgeInsetsDirectional.only(start: 16, bottom: 16),
       decoration: BoxDecoration(
         color: settingsProvider.isDark
             ? AppTheme.backgroundDark
